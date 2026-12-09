@@ -1,5 +1,7 @@
 name: Windows build
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: write
@@ -59,7 +61,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release view v1.1.0
-          if ($LASTEXITCODE -ne 0) { gh release create v1.1.0 --target "${{ github.sha }}" --title "Meeting Timer v1.1.0" --notes "Windows x64: ten named presets, Next, session-only settings and stopwatch icon" }
+          gh release view v1.2.0
+          if ($LASTEXITCODE -ne 0) { gh release create v1.2.0 --target "${{ github.sha }}" --title "Meeting Timer v1.2.0" --notes "Windows x64: active preset count, Prev and Next, dark settings" }
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          gh release upload v1.1.0 publish/MeetingTimer.exe --clobber
+          gh release upload v1.2.0 publish/MeetingTimer.exe --clobber
