@@ -1,0 +1,1 @@
+namespace MeetingTimer; public partial class App : System.Windows.Application { }
